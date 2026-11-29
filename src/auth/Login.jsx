@@ -64,7 +64,7 @@ async function handleResend(){
         setIsError(true);
         setMessage(error.message);
     }else{
-        navigate( "/verify-email" , { state: {email}} );
+        navigate( "/verify-email" , { state: {email, from: location.state?.from}} );
     }
 }
 
@@ -125,12 +125,12 @@ async function handleResend(){
            )}
            
                 <OrDivider />
-           <GoogleButton />
+           <GoogleButton redirectPath={from} />
             
 
            <p className="text-sm text-gray-500 text-center mt-6" >
             Don't have an account?{ " "}
-            <Link to="/signup" className="text-blue-600 font-semibold hover:text-blue-700" >
+            <Link to="/signup" state={location.state} className="text-blue-600 font-semibold hover:text-blue-700" >
             Sign up
             </Link>
            </p>

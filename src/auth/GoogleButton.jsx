@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { supabase } from "@/lib/supabase";
 
-export default function GoogleButton(){
+export default function GoogleButton({ redirectPath = "/dashboard"}){
     const [loading , setLoading ] = useState(false);
     const [message, setMessage] = useState("");
 
@@ -11,7 +11,7 @@ export default function GoogleButton(){
 
         const { error } = await supabase.auth.signInWithOAuth({
             provider:"google" ,
-            options:{ redirectTo : `${window.location.origin}/dashboard`} ,
+            options:{ redirectTo : `${window.location.origin}${redirectPath}`} ,
         });
 
         if (error) {

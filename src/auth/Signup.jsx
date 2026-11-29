@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { supabase } from "../lib/supabase";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import GoogleButton from "./GoogleButton";
 import OrDivider from "@/Components/ui/OrDivider";
 
@@ -19,6 +19,8 @@ const [isError , setIsError] = useState(false);
 const [loading , setLoading] = useState(false);
 const [confirmPassword , setConfirmPassword] = useState("");
 const navigate = useNavigate();
+const location = useLocation();
+const from = location.state?.from?.pathname || "/dashboard" ;
  async function handleSubmit(e){
     e.preventDefault();
 
@@ -52,7 +54,7 @@ const navigate = useNavigate();
     } else {
        
         setIsError(false);
-                  navigate("/verify-email", { state: { email } });
+                  navigate("/verify-email", { state: { email , from: location.state?.from } });
 
     };
     
@@ -107,11 +109,11 @@ const navigate = useNavigate();
            )}
 
              <OrDivider />
-                   <GoogleButton />
+                   <GoogleButton redirectPath={from} />
 
            <p className="text-sm text-gray-500 text-center mt-6" >
             Already have an account?{ " "}
-            <Link to="/login" className="text-blue-600 font-semibold hover:text-blue-700" >
+            <Link to="/login" state={location.state} className="text-blue-600 font-semibold hover:text-blue-700" >
             Log in
             </Link>
            </p>

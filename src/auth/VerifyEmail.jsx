@@ -7,6 +7,7 @@ import { AuthContext } from "@/context/AuthContext";
 export default function VerifyEmail(){
     const location = useLocation();
     const email = location.state?.email;
+    const from = location.state?.from?.pathname  || "/dashboard";
     const {session } = useContext(AuthContext);
     const name = session?.user?.user_metadata?.full_name;
 
@@ -68,7 +69,7 @@ async function handleResend(){
               <p className="text-sm text-gray-500 mt-2 mb-6" >
               Welcome to MarksBooster{name ? `, ${name}` : ""}. Your account is ready.
               </p>
-              <Link to="/dashboard" replace
+              <Link to={from} replace
               className="block w-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold py-2.5 rounded-xl transition-colors" >
                 Continue
               </Link>
