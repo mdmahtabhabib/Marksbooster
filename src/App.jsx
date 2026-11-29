@@ -31,6 +31,7 @@ import ShippingPolicy from "./Pages/Legal/ShippingPolicy";
 import Terms from "./Pages/Legal/Terms";
 import Privacy from "./Pages/Legal/Privacy";
 import About from "./Pages/Legal/About";
+import PaymentPage from "./payment/PaymentPage";
 
 
 
@@ -121,6 +122,8 @@ function App() {
       <Route path="/tracker" element = {<SyllabusTracker/>} />
       <Route path="/syllabus" element = {<SyllabusTracker/>} />
       <Route path="/dashboard" element = {<ProtectedRoute> <DashboardRedirect /> </ProtectedRoute>} />
+
+      <Route path="/payment/:productCode" element = {<ProtectedRoute> < PaymentPage /> </ProtectedRoute> } />
       
       <Route path="*" element={< NotFound />} />
       
