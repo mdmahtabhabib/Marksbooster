@@ -2,8 +2,8 @@ import { Link } from "react-router-dom";
 
 function Cources(){
     const Cources = [
-        {class: "Class 8" , tag: "Foundation" , price: 499 , permonth:"That's just ₹41/month", Subjects: ["Mathematics" , "Science" , "Social Science" , "English" , "Hindi"], desc:"Perfect for building strong fundamentals in class 8" , label: "Buy Now" , cnt:"/home/class8"  } ,
-        {class: "Class 9" , tag: "Foundation" , price: 499 ,permonth:"That's just ₹41/month", Subjects: ["Mathematics" , "Science" , "Social Science" , "English" , "Computer"], desc:"Perfect for building strong fundamentals in class 9", label: "Buy Now" , cnt:"/home/class9"} ,
+        {class: "Class 8" , tag: "Foundation" , price: 499 , permonth:"That's just ₹41/month", Subjects: ["Mathematics" , "Science" , "Social Science" , "English" , "Hindi"], desc:"Perfect for building strong fundamentals in class 8" , label: "Buy Now" , cnt:"/payment/class8-premium"  } ,
+        {class: "Class 9" , tag: "Foundation" , price: 499 ,permonth:"That's just ₹41/month", Subjects: ["Mathematics" , "Science" , "Social Science" , "English" , "Computer"], desc:"Perfect for building strong fundamentals in class 9", label: "Buy Now" , cnt:"/payment/class9-premium"} ,
         {class: "Class 10" , tag: "Board" , price: 499 ,permonth:"That's just ₹41/month", Subjects: ["Mathematics" , "Science" , "Social Science" , "English" , "Hindi"], desc:"Everything you need to ace your class 10 board exams", label: "Coming Soon" , cnt:"/ComingSoon"} ,
         {class: "Class 11" , tag: "Board" , price: 499 , permonth:"That's just ₹41/month", Subjects: ["Mathematics" , "Physics" , "Chemistry" , "Biology" , "English"], desc:"Everything you need to ace your class 10 board exams", label: "Coming Soon" , cnt:"/ComingSoon"} ,
         {class: "Class 12" , tag: "Board" , price: 499 , permonth:"That's just ₹41/month", Subjects: ["Mathematics" , "Physics" , "Chemistry" , "Biology" , "English"], desc:"Everything you need to ace your class 10 board exams", label: "Coming Soon" , cnt:"/ComingSoon"} ,
