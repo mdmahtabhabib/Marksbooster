@@ -1,6 +1,6 @@
 function Stats(){
     const stats = [
-        {val:" ₹499" , label:"	per year, all tools included"} ,
+        {val:"₹499" , label:"	one-time, all tools included"} ,
         {val:"Exam-focused" , label:"most-asked questions with answers"},
         {val:"6 Tools" , label:"everything in one platform"},
         {val:"Smart Revision" , label:"Revise faster"},

@@ -2,10 +2,10 @@ import { useState } from "react";
 
 function Faq(){
     const faqs = [ 
-        {q: "which boards are supported ? " , a: "we support CBSE and most state Boares including bihar board and jharkhand Board. content is aligned with the latest syllabus"},
-        {q: "can I access all 3 classes with one subscription?" , a:"No - each plan is class specific. This ensures you only sees content relevant to you . You can upgrade anytime"},
+        {q: "Which boards are supported?", a: "Right now we support CBSE (NCERT syllabus). More boards may come later."},
+        {q: "Can I access more than one class with one purchase?", a: "No - each purchase is for one class, so you only see content made for you. You can buy another class anytime."},
         {q: "Can I access MarksBooster on multiple devices?", a: "Yes. You can access your account from any supported device using your login credentials." } ,
-        {q: "Who is MarksBooster designed for?",  a: "MarksBooster is designed for students of Classes 8, 9, and 10 who want to improve their understanding, revision, and exam performance."},
+        {q: "Who is MarksBooster designed for?", a: "MarksBooster is live for CBSE Class 8 and Class 9 students. More classes are coming soon."},
         {q:"What payment methods are accepted ?" , a:" we accept UPI , Paytm , PhonPe , NetBanking and all major debit/credit cards via Razorpay"}
      ];
      const [openFaq , setOpenFaq] = useState(null);

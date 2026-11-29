@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+;
 
 
 function Features(){
@@ -6,7 +6,7 @@ function Features(){
    { icon:"🗂" , title: "Flashcards", desc:"Flip-and-recall cards for quick chapter revision"},
    { icon:"📄" , title: "Short Notes", desc:"The whole chapter in short, exam-focused notes"},
    { icon:"📝" , title: "Important Questions", desc:"Most-asked exam questions with model answers, sorted by marks"},
-   { icon:"✅" , title: "Concept Check", desc:"Track your syllabus by ticking off completed chapters"},
+   { icon:"✅" , title: "Concept Check", desc:"MCQs to check if you are exam ready"},
    { icon:"⏱" , title: "Study Timer", desc:"Track study sessions with time graph"},
    { icon:"📈" , title: "Syllabus Tracker", desc:"Track you syllabus by just clicking completed chapter"},
    /*{ icon:"📝" , title: "Topicwise Question", desc:"Find questions by topic by topic instantly"},
