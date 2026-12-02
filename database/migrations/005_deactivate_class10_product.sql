@@ -8,7 +8,7 @@
 -- deleting anything. When Class 10 launches: fix its name, description and
 -- access_until, then set is_active = true in a new migration.
 --
--- Applied: <write the date you run it>.
+-- Applied: NOT YET. Run this before Razorpay payments go live.
 
 update products
 set is_active = false

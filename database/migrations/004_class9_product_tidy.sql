@@ -4,7 +4,7 @@
 -- Found on 2 Dec 2026: name 'class 9 premium 2027',
 -- description 'complete premium access for class 9 student.'.
 --
--- Applied: <write the date you run it>.
+-- Applied: 2 December 2026.
 
 update products
 set name = 'Class 9 Premium 2027',
