@@ -18,12 +18,13 @@ const [message , setMessage] = useState("");
 const [isError , setIsError] = useState(false);
 const [loading , setLoading] = useState(false);
 const [confirmPassword , setConfirmPassword] = useState("");
+const [alreadyRegistered, setAlreadyRegistered ] = useState(false);
 const navigate = useNavigate();
 const location = useLocation();
 const from = location.state?.from?.pathname || "/dashboard" ;
  async function handleSubmit(e){
     e.preventDefault();
-
+    setAlreadyRegistered(false);
     if (password !== confirmPassword) {
         setIsError(true);
         setMessage("Passwords do not match");
@@ -32,7 +33,7 @@ const from = location.state?.from?.pathname || "/dashboard" ;
 
      setLoading(true);
 
-    const { error } = await supabase.auth.signUp({
+    const {data, error } = await supabase.auth.signUp({
         email , 
         password,
         options:{
@@ -51,7 +52,12 @@ const from = location.state?.from?.pathname || "/dashboard" ;
         setIsError(true);
         setMessage(error.message)
 
-    } else {
+    }
+    else if (data.user?.identities?.length ===0){
+    setIsError(true);
+    setMessage("This email is already registered. ");
+    setAlreadyRegistered(true);
+    }else {
        
         setIsError(false);
                   navigate("/verify-email", { state: { email , from: location.state?.from } });
@@ -106,6 +112,13 @@ const from = location.state?.from?.pathname || "/dashboard" ;
            </form>
            {message && (
             <p className={`mt-4 text-sm text-center font-medium  ${ isError ? "text-red-600" : "text-emerald-600"}` } >{message}</p>
+           )}
+
+           {alreadyRegistered && (
+            <p className="mt-2 text-sm text-center text-gray-600" >
+            <Link to="/login" state={location.state} className="text-blue-600 font-semibold hover:text-blue-700" >Log in instead</Link>
+            {" "}or use Continue with Google below
+            </p>
            )}
 
              <OrDivider />
