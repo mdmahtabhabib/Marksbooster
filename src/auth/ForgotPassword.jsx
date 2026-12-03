@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { Link } from "react-router-dom";
+import NoIndex from "@/Components/ui/NoIndex";
 
 export default function ForgotPassword(){
     const [email , setEmail ] = useState ("");
@@ -31,6 +32,7 @@ export default function ForgotPassword(){
 
     return( 
         <div className="min-h-screen bg-gradient-to-b from-blue-100 to-slate-50 flex flex-col items-center justify-center px-4 py-10" >
+            <NoIndex />
             <Link  to="/" className="text-2xl font-bold tracking-tight mb-6" >
             <span className="text-blue-900">Marks</span>
             <span className="text-blue-400">Booster</span>

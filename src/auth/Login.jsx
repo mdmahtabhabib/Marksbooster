@@ -3,6 +3,7 @@ import { supabase } from "../lib/supabase";
 import { Link , useNavigate , useLocation } from "react-router-dom";
 import GoogleButton from "./GoogleButton";
 import OrDivider from "@/Components/ui/OrDivider";
+import NoIndex from "@/Components/ui/NoIndex";
 
 
 
@@ -70,6 +71,7 @@ async function handleResend(){
 
     return (
         <>
+        <NoIndex />
         
         <div className="min-h-screen bg-gradient-to-b from-blue-100 to-slate-50 flex flex-col items-center justify-center px-4 py-10 " >
           

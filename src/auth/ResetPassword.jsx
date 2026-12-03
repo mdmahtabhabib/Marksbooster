@@ -3,6 +3,7 @@ import { Link, useNavigate} from "react-router-dom";
 import { supabase } from "@/lib/supabase";
 import { AuthContext } from "@/context/AuthContext";
 import Spinner from "@/Components/ui/Spinner";
+import NoIndex from "@/Components/ui/NoIndex";
 
 export default function ResetPassword(){
     const {session, authLoading} = useContext(AuthContext);
@@ -36,6 +37,7 @@ export default function ResetPassword(){
 
     return(
         <div className="min-h-screen bg-gradient-to-b from-blue-100 to-slate-50 flex flex-col items-center justify-center px-4 py-10" >
+            <NoIndex />
             <Link to="/" className="text-2xl font-bold tracking-tight mb-6" >
               <span className="text-blue-900" >Marks</span>
               <span className="text-blue-400" >Booster</span>

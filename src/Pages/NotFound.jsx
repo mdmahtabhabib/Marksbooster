@@ -1,10 +1,12 @@
 import { Link } from "react-router-dom";
 import Nav from "@/Components/home/Nav";
 import Footer from "@/Components/home/Footer";
+import NoIndex from "@/Components/ui/NoIndex";
 
 function NotFound(){
     return(
         <div>
+            <NoIndex />
             <Nav />
             <div className="min-h-screen bg-slate-100 flex items-center justify-center px-6"  >
                 <div className="max-w-xl text-center">
