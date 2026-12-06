@@ -3,12 +3,15 @@ import { useState , useEffect } from "react";
 import Flashcard from "./Flashcard";
 import { supabase } from "../../lib/supabase";
 import Spinner from "../../Components/ui/Spinner";
+import LoadError from "@/Components/ui/LoadError";
 
 function FlashcardlistPage(){
     const {chapterSlug}  = useParams();
 
     const  [chapter , setChapter ] = useState(null);
     const [loading , setLoading ] = useState(true);
+    const [loadError , setLoadError] = useState(false);
+    const [retry , setRetry] = useState(0);
 
     useEffect( () =>{
        
@@ -16,12 +19,13 @@ function FlashcardlistPage(){
 
         async function loadchapter(){
          setLoading(true);
+         setLoadError(false);
          const {data , error } = await supabase
          .from("chapters")
          .select("title, flashcards(*)")
          .eq("slug" , chapterSlug)
          .order ("position" , {foreignTable : "flashcards"})
-         .single();
+         .maybeSingle();
 
 
         if (cancelled) return;
@@ -29,6 +33,7 @@ function FlashcardlistPage(){
          if (error) {
             console.log(error.message);
             setChapter(null);
+            setLoadError(true);
          }else{
             setChapter(data);
          }
@@ -37,11 +42,12 @@ function FlashcardlistPage(){
          loadchapter();
 
          return() => {cancelled = true ;};
-        },[chapterSlug]);
+        },[chapterSlug, retry]);
             
         
    
      if(loading) return <Spinner /> ;
+   if(loadError) return <LoadError onRetry={()=> setRetry((r) => r + 1)} />
 
      if (!chapter || chapter.flashcards.length ===0) {
       return (
