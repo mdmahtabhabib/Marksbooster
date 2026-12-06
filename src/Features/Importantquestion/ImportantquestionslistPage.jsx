@@ -3,11 +3,15 @@ import { useState , useEffect } from "react";
 import ImportantquestionsPaper from "./Importantquestion";
 import { supabase } from "../../lib/supabase";
 import Spinner from "../../Components/ui/Spinner";
+import LoadError from "@/Components/ui/LoadError"; 
 
 function ImportantquestionslistPage(){
     const {chapterSlug}  = useParams();
 
     const  [chapter , setChapter ] = useState(null);
+    const [loadError , setloadError] = useState(false);
+    const [retry , setRetry] = useState(0);
+   
     const [loading , setLoading ] = useState(true);
 
     useEffect( () =>{
@@ -16,11 +20,12 @@ function ImportantquestionslistPage(){
 
       async function loadchapter(){
   setLoading(true);
+  setloadError(false);
   const { data, error } = await supabase
     .from("chapters")
     .select("title, important_questions(*)")
     .eq("slug", chapterSlug)
-    .single();
+    .maybeSingle();
 
 
 
@@ -31,6 +36,7 @@ function ImportantquestionslistPage(){
          if (error) {
             console.log(error.message);
             setChapter(null);
+            setloadError(true);
          }else{
             setChapter(data);
          }
@@ -39,11 +45,12 @@ function ImportantquestionslistPage(){
          loadchapter();
 
          return() => {cancelled = true ;};
-        },[chapterSlug]);
+        },[chapterSlug , retry]);
             
         
    
      if(loading) return <Spinner /> ;
+     if (loadError) return <LoadError onRetry={() => setRetry((r) => r +1 )} />
 
      if (!chapter ) {
       return (

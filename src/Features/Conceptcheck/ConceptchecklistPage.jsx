@@ -3,25 +3,28 @@ import { useState , useEffect } from "react";
 import Conceptcheck from "./Conceptcheck";
 import { supabase } from "../../lib/supabase";
 import Spinner from "../../Components/ui/Spinner";
+import LoadError from "@/Components/ui/LoadError";
 
 function ConceptchecklistPage(){
     const {chapterSlug}  = useParams();
 
     const  [chapter , setChapter ] = useState(null);
     const [loading , setLoading ] = useState(true);
-
+    const [loadError , setLoadError] = useState(false);
+    const [retry , setRetry] = useState(0);
     useEffect( () =>{
        
         let cancelled = false;
 
         async function loadchapter(){
          setLoading(true);
+         setLoadError(false);
                   const {data , error } = await supabase
          .from("chapters")
          .select("title, mcqs(*)")
          .eq("slug", chapterSlug)
          .order("position", { referencedTable: "mcqs" })
-         .single();
+         .maybeSingle();
 
 
 
@@ -30,6 +33,7 @@ function ConceptchecklistPage(){
 
          if (error) {
             console.log(error.message);
+            setLoadError(true);
             setChapter(null);
          }else{
             setChapter(data);
@@ -39,11 +43,12 @@ function ConceptchecklistPage(){
          loadchapter();
 
          return() => {cancelled = true ;};
-        },[chapterSlug]);
+        },[chapterSlug , retry]);
             
         
    
      if(loading) return <Spinner /> ;
+     if (loadError) return <LoadError onRetry={() => setRetry((r) => r + 1)} />
 
      if (!chapter ) {
       return (
