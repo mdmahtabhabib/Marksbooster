@@ -4,7 +4,9 @@ import Footer from "@/Components/home/Footer";
 import NoIndex from "@/Components/ui/NoIndex";
 
 function NotFound(){
+    
     return(
+        
         <div>
             <NoIndex />
             <Nav />
