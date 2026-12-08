@@ -43,6 +43,7 @@ function App() {
   const [session , setSession] = useState(null);
   const [authLoading , setAuthLoading] = useState(true);
   const [unlockedClasses , setUnlockedClasses] = useState(null);
+    const [purchasesVersion, setPurchasesVersion] = useState(0);
     const userId = session?.user?.id;
 
 
@@ -99,14 +100,19 @@ function App() {
 
     loadUnlockedClasses();
     return () => { cancelled = true; };
-  }, [userId]);
+    }, [userId, purchasesVersion]);
+
+  // After a payment: add 1 to the number, so the effect above loads purchases again
+  function refreshPurchases(){
+    setPurchasesVersion((version) => version + 1);
+  }
 
 
       
       
       
   return (
-    <AuthContext.Provider value={{session , authLoading , unlockedClasses }}>
+        <AuthContext.Provider value={{session , authLoading , unlockedClasses, refreshPurchases }}>
     <div>
   <BrowserRouter>
    < ScrollToTop />

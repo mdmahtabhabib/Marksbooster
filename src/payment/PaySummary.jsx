@@ -17,7 +17,7 @@ function Policies(){
 
 export default function PaySummary({ product, onPay, paying, payMessage }){
   const price = Number(product.price).toLocaleString("en-IN");
-    const payLabel = paying ? "Opening payment…" : `Pay ₹${price}`;
+    const payLabel = paying ? "Please wait…" : `Pay ₹${price}`;
   return(
   <>
   {/* Desktop: card on the right */}

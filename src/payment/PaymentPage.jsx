@@ -28,21 +28,23 @@ function StatusCard({ title, children }){
 
 
 const PAY_ERROR = "Couldn't start the payment. Please try again.";
+const VERIFY_ERROR = "We couldn't confirm your payment yet.";
 
-// Reads the message our create-order function sent, e.g. "You already have this course."
-async function readFunctionError(error){
+// Reads the message our server function sent, e.g. "You already have this course."
+// If there's no message (e.g. the internet dropped), it returns `fallback` instead.
+async function readFunctionError(error, fallback = PAY_ERROR){
   try {
     const body = await error.context.json();
-    return body.error || PAY_ERROR;
+    return body.error || fallback;
   } catch {
-    return PAY_ERROR;
+    return fallback;
   }
 }
 
 export default function PaymentPage(){
   const { productCode } = useParams();
 
-  const {session , unlockedClasses } = useContext(AuthContext);
+    const {session , unlockedClasses, refreshPurchases } = useContext(AuthContext);
 
   const [product, setProduct ] = useState(null);
   const [status, setStatus] = useState("loading");
@@ -124,9 +126,20 @@ export default function PaymentPage(){
         email: order.email,
       },
       theme: { color: "#2563eb" },
-      handler: (response) => {
-        // Paid. Step 5 sends this to verify-payment. For now, show it in the console.
-        console.log("Payment done:", response);
+            handler: async (response) => {
+        // 4. Paid. Our server checks the signature and unlocks the course.
+        const { error: verifyError } = await supabase.functions.invoke("verify-payment", {
+          body: response,
+        });
+
+        if (verifyError){
+          setPayMessage(await readFunctionError(verifyError, VERIFY_ERROR));
+          setStatus("unconfirmed");
+          return;
+        }
+
+        // 5. Reload this student's purchases, so the page shows "You already have …"
+        refreshPurchases();
         setPaying(false);
       },
       modal: {
@@ -153,6 +166,22 @@ export default function PaymentPage(){
       <StatusCard title="This course is not available" >
     <p className="text-sm text-slate-500 mb-6 " > The link may be wrong or the course has ended.</p>
     <Link to="/" className={PRIMARY_BUTTON}>Back to home</Link>
+      </StatusCard>
+    );
+  }
+
+  
+  if (status === "unconfirmed"){
+    return(
+      <StatusCard title="Payment received" >
+        <p className="text-sm text-slate-500 mb-2" >{payMessage}</p>
+        <p className="text-sm text-slate-500" >
+          Please don't pay again. Email{" "}
+          <a href="mailto:support@marksbooster.com" className="font-medium text-blue-600 hover:underline" >
+            support@marksbooster.com
+          </a>{" "}
+          and we'll sort it out.
+        </p>
       </StatusCard>
     );
   }
