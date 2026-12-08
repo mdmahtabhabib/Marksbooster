@@ -15,7 +15,7 @@ create policy "students can view own row"
   using (auth.uid() = id);
 
 -- Auto-copies id, full name and email from auth.users into students on signup.
-create function public.handle_new_student()
+create function public.handle_new_user()
 returns trigger as $$
 begin
   insert into public.students (id, full_name, email)
@@ -26,4 +26,4 @@ $$ language plpgsql security definer;
 
 create trigger on_auth_user_created
   after insert on auth.users
-  for each row execute function public.handle_new_student();
+  for each row execute function public.handle_new_user();
