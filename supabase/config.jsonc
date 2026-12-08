@@ -501,6 +501,12 @@
       "verify_jwt": false,
       "import_map": "./functions/create-order/deno.json",
       "entrypoint": "./functions/create-order/index.js"
+    },
+    "verify-payment": {
+      "enabled": true,
+      "verify_jwt": false,
+      "import_map": "./functions/verify-payment/deno.json",
+      "entrypoint": "./functions/verify-payment/index.js"
     }
   }
 }
