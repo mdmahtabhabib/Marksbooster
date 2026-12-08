@@ -7,6 +7,7 @@ import { supabase } from "@/lib/supabase";
 import Spinner from "@/Components/ui/Spinner";
 import OrderSummary from "./OrderSummary";
 import PaySummary from "./PaySummary";
+import { loadRazorpay } from "./razorpay";
 
 
 const PRIMARY_BUTTON =
@@ -25,6 +26,19 @@ function StatusCard({ title, children }){
   );
 }
 
+
+const PAY_ERROR = "Couldn't start the payment. Please try again.";
+
+// Reads the message our create-order function sent, e.g. "You already have this course."
+async function readFunctionError(error){
+  try {
+    const body = await error.context.json();
+    return body.error || PAY_ERROR;
+  } catch {
+    return PAY_ERROR;
+  }
+}
+
 export default function PaymentPage(){
   const { productCode } = useParams();
 
@@ -32,6 +46,9 @@ export default function PaymentPage(){
 
   const [product, setProduct ] = useState(null);
   const [status, setStatus] = useState("loading");
+
+    const [paying, setPaying] = useState(false);
+  const [payMessage, setPayMessage] = useState("");
 
   useEffect(() => {
     let cancelled = false;
@@ -68,6 +85,58 @@ export default function PaymentPage(){
   async function handleLogout(){
     const { error } = await supabase.auth.signOut();
     if(error) console.error("Logout failed" , error.message);
+  }
+
+  
+  async function handlePay(){
+    setPaying(true);
+    setPayMessage("");
+
+    // 1. Ask our server to create the order (the price is decided there, not here)
+    const { data: order, error } = await supabase.functions.invoke("create-order", {
+      body: { productCode: product.product_code },
+    });
+
+    if (error){
+      setPayMessage(await readFunctionError(error));
+      setPaying(false);
+      return;
+    }
+
+    // 2. Load Razorpay's popup code
+    const loaded = await loadRazorpay();
+    if (!loaded){
+      setPayMessage("Couldn't open the payment window. Check your internet and try again.");
+      setPaying(false);
+      return;
+    }
+
+        // 3. Open Razorpay's popup with the order from our server
+    const razorpay = new window.Razorpay({
+      key: order.keyId,
+      amount: order.amount,
+      currency: order.currency,
+      order_id: order.orderId,
+      name: "MarksBooster",
+      description: order.productName,
+      prefill: {
+        name: session?.user?.user_metadata?.full_name || "",
+        email: order.email,
+      },
+      theme: { color: "#2563eb" },
+      handler: (response) => {
+        // Paid. Step 5 sends this to verify-payment. For now, show it in the console.
+        console.log("Payment done:", response);
+        setPaying(false);
+      },
+      modal: {
+        ondismiss: () => {
+          setPaying(false);
+          setPayMessage("Payment not completed. You can try again.");
+        },
+      },
+    });
+    razorpay.open();
   }
 
   if (status === "loading" || unlockedClasses === null ) return <Spinner />
@@ -126,7 +195,7 @@ export default function PaymentPage(){
 
     <div className="grid gap-6 md:grid-cols-[1fr_360px] items-start" >
       <OrderSummary product={product} email={session?.user?.email} onLogout={handleLogout} />
-      <PaySummary product={product} />
+      <PaySummary product={product} onPay={handlePay} paying={paying} payMessage={payMessage} />
     </div>  
     
     <p className="text-center text-sm text-slate-500 mt-10" >

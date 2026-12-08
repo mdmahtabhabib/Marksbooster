@@ -15,8 +15,9 @@ function Policies(){
   );
 }
 
-export default function PaySummary({ product }){
+export default function PaySummary({ product, onPay, paying, payMessage }){
   const price = Number(product.price).toLocaleString("en-IN");
+    const payLabel = paying ? "Opening payment…" : `Pay ₹${price}`;
   return(
   <>
   {/* Desktop: card on the right */}
@@ -37,7 +38,10 @@ export default function PaySummary({ product }){
   </div>
   <p className="text-xs text-slate-500 mt-2 mb-5" >One-time payment · No auto-renewal</p>
   
-  <button type="button" disabled className={`w-full py-3.5 text-base ${BUTTON}`} > Payments opening soon</button>
+    <button type="button" onClick={onPay} disabled={paying} className={`w-full py-3.5 text-base ${BUTTON}`} >{payLabel}</button>
+  {payMessage && (
+    <p role="alert" className="mt-3 text-sm text-red-600 text-center" >{payMessage}</p>
+  )}
 
   <ul className="mt-5 space-y-2.5 text-sm text-slate-600" >
     <li className="flex items-center gap-2" ><ShieldCheck size={16}  className="text-emerald-600" />
@@ -63,10 +67,13 @@ export default function PaySummary({ product }){
         <p className="text-xl font-bold text-slate-900 leading-tight" >₹{price}</p>
         <p className="text-xs text-slate-500" >One-time payment </p>
       </div>
-     <button type="button" disabled className={`flex-1 py-3 text-sm ${BUTTON}`} >
-       Payments opening soon
+          <button type="button" onClick={onPay} disabled={paying} className={`flex-1 py-3 text-sm ${BUTTON}`} >
+       {payLabel}
       </button> 
     </div>
+        {payMessage && (
+      <p role="alert" className="mt-2 text-sm text-red-600 text-center" >{payMessage}</p>
+    )}
     <div className="mt-2" >
       <Policies />
     </div>
