@@ -83,10 +83,14 @@ function App() {
       setUnlockedClasses(null);
       if (!userId) return;
 
+            // Same rule as has_class_access: no end date, or an end date in the future
+      const now = new Date().toISOString();
+
       const { data : rows , error } = await supabase
       .from("purchases")
       .select("products(unlocks_class)")
-      .eq("payment_status" , "completed");
+      .eq("payment_status" , "completed")
+      .or(`expires_at.is.null,expires_at.gt.${now}`);
       if (cancelled) return;
 
       if (error){
