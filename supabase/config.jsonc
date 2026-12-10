@@ -507,6 +507,12 @@
       "verify_jwt": false,
       "import_map": "./functions/verify-payment/deno.json",
       "entrypoint": "./functions/verify-payment/index.js"
+    },
+    "razorpay-webhook": {
+      "enabled": true,
+      "verify_jwt": false,
+      "import_map": "./functions/razorpay-webhook/deno.json",
+      "entrypoint": "./functions/razorpay-webhook/index.js"
     }
   }
 }
